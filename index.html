@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>許致中 - 履歷</title>
+<style>
+  :root {
+    --accent: #e8730c;
+    --bg: #ffffff;
+    --card: #fff7f0;
+    --text: #333333;
+    --muted: #777777;
+    --line: #e5e5e5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f4f4;
+    color: var(--text);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 860px;
+    margin: 32px auto;
+    background: var(--bg);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    padding: 40px 48px;
+  }
+  .hero {
+    background: var(--card);
+    padding: 28px 32px;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .hero-text { flex: 1; }
+  .hero h1 { margin: 0 0 4px; font-size: 30px; }
+  .hero .title { color: var(--accent); font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+  .hero .sub { font-weight: 700; margin: 4px 0; }
+  .hero .meta { color: var(--muted); font-size: 14px; margin: 4px 0 12px; }
+  .hero p { margin: 8px 0; font-size: 14px; }
+  .hero img {
+    width: 150px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-size: 19px;
+    border-left: 5px solid var(--accent);
+    padding-left: 10px;
+    margin: 32px 0 14px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 6px;
+  }
+  h2 small { font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+  table { width: 100%; border-collapse: collapse; }
+  table td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 8px;
+    vertical-align: top;
+    font-size: 14.5px;
+  }
+  table td:first-child { color: var(--muted); width: 32%; }
+  .job { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .job:last-child { border-bottom: none; }
+  .job .period { color: var(--muted); font-size: 14px; }
+  .job .role { font-weight: 700; font-size: 15.5px; }
+  .job .org { font-weight: 700; color: #444; }
+  .job .detail { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  ul { padding-left: 20px; margin: 6px 0; }
+  li { margin: 4px 0; font-size: 14.5px; }
+  .tags span {
+    display: inline-block;
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid #f5c79a;
+    border-radius: 12px;
+    padding: 2px 10px;
+    margin: 3px 4px 3px 0;
+    font-size: 13px;
+  }
+  .lang-row { display: flex; gap: 24px; font-size: 14.5px; margin: 6px 0; }
+  .lang-row b { min-width: 48px; display: inline-block; }
+  .self-intro p { margin: 10px 0; font-size: 14.5px; }
+  .self-intro h3 { font-size: 15px; color: var(--accent); margin: 18px 0 6px; }
+  .quote {
+    border-left: 3px solid var(--accent);
+    padding: 6px 14px;
+    color: #555;
+    font-style: italic;
+    background: var(--card);
+  }
+  @media (max-width: 640px) {
+    .page { padding: 24px 20px; margin: 0; box-shadow: none; }
+    .hero { flex-direction: column-reverse; align-items: center; }
+    .hero img { width: 140px; height: 168px; }
+    table td:first-child { width: 40%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>許致中 <small style="font-size:16px;color:var(--accent);font-weight:700;">｜ 希望職稱：工程師</small></h1>
+      <div class="sub">AI 新秀學員｜台北市合宜輔具中心｜輔具維修人員</div>
+      <div class="meta">淡江大學 資訊工程學系 大學畢業</div>
+      <div class="meta">台北市信義區 ｜ 24~25 年工作經歷 ｜ 待業中</div>
+      <p>我是許致中，畢業於淡江大學資訊工程系，個性活潑開朗很容易跟同事相處，平日喜歡攝影爬山等戶外活動，之前任職於「中國廣播公司」從事電腦、網路及週邊硬體安裝維護。</p>
+      <p>目前 <b>AI 新秀學員</b>，學習<b>電腦視覺、大型語言模型應用、RAG 技術、AI 工具使用、機器學習基礎</b>。</p>
+    </div>
+    <!-- 若要放照片，請把 photo.jpg 與 index.html 一起上傳到 repo，並保留此路徑 -->
+    <img src="photo.jpg" alt="許致中照片">
+  </section>
+
+  <h2>個人資料</h2>
+  <table>
+    <tr><td>就業狀態</td><td>待業中</td></tr>
+    <tr><td>主要手機</td><td>0910271185</td></tr>
+    <tr><td>E-mail</td><td>hsujong5@gmail.com</td></tr>
+    <tr><td>通訊地址</td><td>台北市信義區</td></tr>
+    <tr><td>駕駛執照</td><td>普通小型車駕照、普通重型機車駕照</td></tr>
+  </table>
+
+  <h2>工作經歷 <small>總年資：24~25 年工作經歷</small></h2>
+
+  <div class="job">
+    <div class="period">2022/4 ~ 2022/7（4 個月）</div>
+    <div class="role">輔具維修人員</div>
+    <div class="org">台北市合宜輔具中心（其他醫療保健服務業 1~30 人）</div>
+    <div class="detail">職務類別：產品維修人員 ｜ 工作地點：台北市中山區</div>
+    <div class="detail">工作內容：櫃台服務、輔具簡易維修、輔具借用、輔具送洗</div>
+  </div>
+
+  <div class="job">
+    <div class="period">一年</div>
+    <div class="role">技術工友</div>
+    <div class="org">吳興國小</div>
+  </div>
+
+  <div class="job">
+    <div class="period">一年半</div>
+    <div class="role">技術工友</div>
+    <div class="org">開南中學</div>
+  </div>
+
+  <div class="job">
+    <div class="period">1999/1 ~ 2021/12（23 年）</div>
+    <div class="role">工程師</div>
+    <div class="org">中廣_中國廣播股份有限公司（廣播業 30~100 人）</div>
+    <div class="detail">職務類別：系統工程師 ｜ 工作地點：台北市中山區</div>
+    <div class="detail">工作內容：電腦維護、機房管理、Windows 伺服器管理、網路檢修、週邊電子產品、客戶端軟體安裝維護</div>
+  </div>
+
+  <div class="job">
+    <div class="period">1992/8 ~ 1993/8（1 年 1 個月）</div>
+    <div class="role">操作員</div>
+    <div class="org">長庚醫院資訊室電腦操作員（醫院 100~500 人）</div>
+    <div class="detail">職務類別：系統工程師</div>
+    <div class="detail">工作內容：大型電腦主機操作、盤帶機操作、報表印製</div>
+  </div>
+
+  <h2>學歷</h2>
+  <table>
+    <tr><td>1994/9 ~ 1998/6</td><td>淡江大學 資訊工程學系 ｜ 大學畢業</td></tr>
+    <tr><td>1981/9 ~ 1984/6</td><td>市立南港高工 重機械修護科 ｜ 高職日間</td></tr>
+  </table>
+
+  <h2>專長</h2>
+  <p style="font-size:14.5px;">電腦相關硬體維護、Windows 系統伺服器管理、軟體安裝、硬體維護、網路故障查詢、網路線製作、電腦繪圖等。</p>
+  <div class="tags">
+    <span>資訊設備環境設定</span><span>作業系統基本操作</span><span>電腦設備裝配</span><span>網路系統配置</span><span>Windows Server 2008</span><span>安裝與維護網路安全系統</span><span>資訊設備操作檢修</span><span>Windows 7</span><span>Windows 10</span>
+  </div>
+
+  <h2>PLC 整合</h2>
+  <p style="font-size:14.5px;">PLC 整合（職訓局）剛完成訓練</p>
+  <div class="tags">
+    <span>PLC</span><span>自動化系統設計整合</span><span>配電裝修維護</span><span>設計機台設備自動化</span>
+  </div>
+
+  <h2>AI 技能</h2>
+  <table>
+    <tr><td>電腦視覺</td><td>YOLO 圖片訓練</td></tr>
+    <tr><td>大型語言模型應用</td><td>Groq、Gemini API 串接，RAG 文件問答系統實作</td></tr>
+    <tr><td>RAG 技術</td><td>嵌入模型（multilingual-e5）、向量資料庫（ChromaDB）、混合搜尋、HyDE、重新排序</td></tr>
+    <tr><td>AI 工具使用</td><td>AnythingLLM（No-code RAG）、Claude／ChatGPT 協作開發（Vibe coding）</td></tr>
+    <tr><td>機器學習基礎</td><td>scikit-learn、特徵工程、模型評估指標（基礎）</td></tr>
+  </table>
+
+  <h2>證照</h2>
+  <ul>
+    <li>機械製圖丙級</li>
+    <li>氣壓丙級</li>
+    <li>機電整合丙級</li>
+    <li>一般安全衛生教育訓練（營造作業）</li>
+  </ul>
+
+  <h2>求職條件</h2>
+  <table>
+    <tr><td>希望性質</td><td>全職工作</td></tr>
+    <tr><td>上班時段</td><td>日班、可配合輪班</td></tr>
+    <tr><td>可上班日</td><td>錄取後隨時可上班</td></tr>
+    <tr><td>希望待遇</td><td>依公司規定</td></tr>
+    <tr><td>希望地點</td><td>台北市、新北市</td></tr>
+    <tr><td>遠端工作</td><td>對遠端工作有意願</td></tr>
+    <tr><td>希望職稱</td><td>工程師</td></tr>
+    <tr><td>希望職類</td><td>系統工程師</td></tr>
+    <tr><td>希望產業</td><td>電腦及消費性電子製造業、電信及通訊相關業、機械設備製造修配業、電力機械設備製造業、精密儀器及醫療器材相關業</td></tr>
+    <tr><td>工作內容</td><td>電腦相關硬體維護、網路維護</td></tr>
+  </table>
+
+  <h2>專案成就</h2>
+  <div class="job">
+    <div class="period">2005/7 ~ 2005/10</div>
+    <div class="role">中廣網路舊換新</div>
+    <div class="detail">請網路廠商協助，舊的防火牆更換成新的防火牆、網路線重拉、網路樓層合併成一層。</div>
+  </div>
+  <div class="job">
+    <div class="period">2026/10 ~ 2026/11</div>
+    <div class="role">睡眠偵測 + PICSIMLAB（模擬 ARDUINO 輸出）</div>
+  </div>
+
+  <h2>自傳 <small>一位懂電腦、懂機電、也懂得動手解決問題的實務人才</small></h2>
+  <div class="self-intro">
+    <p class="quote">「問題來了，不怕！找到方法、動手解決，就是我的工作態度。」</p>
+    <p>您好！我是許致中。</p>
+    <p>如果要用一句話形容我自己，那就是：「電腦故障，我會想辦法；設備出了問題，我會找原因；需要動手處理，我絕不只是站在旁邊看！」</p>
+    <p>我是一個個性開朗、樂觀、喜歡接受挑戰的人。平時喜歡爬山、攝影，也喜歡研究各種新科技。對我而言，工作不只是完成交辦事項，更是一種發現問題、解決問題，並從中獲得成就感的過程。</p>
+    <p>我的工作經歷橫跨 AI 資訊、資訊工程、設備維修、輔具服務及校園設施管理，從電腦軟硬體、網路系統，到 PLC 機電整合、氣壓控制、簡易水電維修及工程繪圖，累積了多元且實用的技術能力。</p>
+
+    <h3>一、目前加入 AI 新秀行列，學習 AI 實用技能</h3>
+
+    <h3>二、22 年電腦工程師經驗，練就解決問題的真功夫</h3>
+    <p>曾任職中國廣播公司電腦組電腦工程師長達 22 年，負責播音電腦、新聞電腦、行政電腦、伺服器、印表機等設備的安裝、維護、故障排除及送修，也負責網路佈置、檢修與機房管理。</p>
+    <p>從早期的 Windows 98、Windows XP、Windows 2000，一直到 Windows 7、8、10，以及 Windows Server 2003、2012、2019，我一路跟著資訊科技的演進持續學習。</p>
+    <p>這 22 年讓我體會到，電腦維修不只是會安裝軟體、拆裝硬體，更重要的是能夠快速判斷問題、找出原因，並讓設備恢復正常運作。</p>
+    <p>此外，早年也曾任職長庚醫院電腦工程師一年，負責電腦設備盤點、系統操作及報表製作，讓我了解大型組織的工作流程、行政支援及團隊合作的重要性。</p>
+
+    <h3>三、從電腦走進校園，成為校園大小事的好幫手</h3>
+    <p>除了資訊專業，我也有實際的校園工作經驗，曾擔任吳興國小及開南中學技術工友。在學校工作，讓我體會到校園維護工作看似平凡，卻是維持學校正常運作的重要一環。</p>
+    <p>無論是日常環境維護、設備檢查、簡易水電修繕，或是臨時交辦事項，都需要耐心、細心與責任感。遇到設備故障，我會先了解問題、判斷原因，再運用自己的專業與實務經驗尋找合適的處理方式。能自己處理的盡力完成，需要專業人員協助的，也會配合適當的維修程序。</p>
+    <p>我相信，一個好的技術工友，不只是把工作做完，更要讓主管放心、讓老師安心，讓校園環境維持良好的運作。</p>
+
+    <h3>四、不只會修電腦，還懂機電、水電與設備維護</h3>
+    <p>為了讓自己的技術更加多元，我曾參加五股職訓場 PLC 機電整合自動化控制訓練，學習 PLC 控制、氣壓機械控制及簡易室內配線等技能。</p>
+    <p>另外，也曾任職合宜輔具中心輔具維修工程師，負責簡易輔具維修、協助民眾辦理輔具補助申請，以及二手輔具的借用、歸還、運送與清潔整理。</p>
+    <p>這些不同領域的工作，讓我累積了更多實際操作及服務經驗，也讓我明白，技術除了要會，更要懂得如何運用在日常生活中，真正幫助別人。</p>
+    <p><b>我的專長不只一項：</b></p>
+    <ul>
+      <li><b>AI 技能：</b>電腦視覺（YOLO 圖片訓練）；大型語言模型應用（Groq、Gemini API 串接，RAG 文件問答系統實作）；RAG 技術（嵌入模型 multilingual-e5、向量資料庫 ChromaDB、混合搜尋、HyDE、重新排序）；AI 工具使用（AnythingLLM、Claude／ChatGPT 協作開發）；機器學習基礎（scikit-learn、特徵工程、模型評估指標）</li>
+      <li><b>電腦資訊：</b>軟硬體安裝、維修、網路管理及故障排除</li>
+      <li><b>系統管理：</b>Windows 及 Windows Server 系統維護</li>
+      <li><b>機電整合：</b>PLC 自動化控制、氣壓機械控制</li>
+      <li><b>水電維修：</b>簡易水電檢查、基本故障排除及室內配線相關技能</li>
+      <li><b>設備維護：</b>電腦、印表機、伺服器及各類設備維護</li>
+      <li><b>工程繪圖：</b>SolidWorks、AutoCAD</li>
+    </ul>
+
+    <h3>五、我的工作哲學：多一點主動，少一點推託</h3>
+    <p>我認為工作能力固然重要，但責任感與工作態度更是不可或缺。多年職場經驗讓我養成幾個習慣：遇到問題不逃避、遇到困難不放棄、不懂的事情願意學習，看到需要幫忙的地方，也願意主動伸出援手。</p>
+    <p>我珍惜每一份工作，也重視與同事之間的合作。過去不論在哪個工作崗位，我都希望自己不只是完成工作的人，更是能讓團隊放心依靠的一份子。</p>
+
+    <h3>六、未來，我希望繼續做一位有用的人</h3>
+    <p>從醫院、廣播公司、輔具中心，到國小及中學，這些不同的工作經歷，累積了我豐富的實務經驗，也培養出面對各種問題時的應變能力。</p>
+    <p>未來，我希望能繼續發揮自己的電腦資訊、機電整合、水電維修及設備管理專長，將多年累積的經驗轉化為實際的工作成果。我不怕學習新事物，也不排斥動手做事。只要是工作需要，我都願意認真學習、積極配合、盡力完成。</p>
+    <p>我相信，真正的專業不只是會說，更重要的是遇到問題時，能夠想辦法、找方法，並把事情做好。期待有機會加入貴單位，讓我的經驗與專長成為團隊的助力，成為一位主管放心、同事信賴、值得託付工作的好夥伴。</p>
+  </div>
+
+  <h2>語文能力</h2>
+  <div class="lang-row"><b>中文</b> 聽／精通　說／精通　讀／精通　寫／精通</div>
+  <div class="lang-row"><b>英文</b> 聽／略懂　說／略懂　讀／略懂　寫／略懂</div>
+  <div class="lang-row"><b>台語</b> 精通</div>
+
+</div>
+</body>
+</html>
