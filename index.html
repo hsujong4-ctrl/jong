@@ -279,6 +279,13 @@
   .foot {
     margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--line);
     font-size: 12.5px; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 6px 16px;
+  }
+  .sync-status {
+    font-size: 11.5px;
+    color: #8a96a6;
+    white-space: nowrap;
   }
 
   @media (max-width: 680px) {
@@ -300,7 +307,7 @@
     .hero h1 { color: var(--accent); }
     .hero .role, .hero .contact { color: var(--muted); }
     .hero .contact a { color: inherit; }
-    .aurora, .hero-scrim, .particles, .fx-btn { display: none !important; }
+    .aurora, .hero-scrim, .particles, .fx-btn, .sync-status { display: none !important; }
     .btn.solid { background: none; color: #000; }
     @page { size: A4; margin: 10mm; }
   }
@@ -320,23 +327,24 @@
     <canvas class="particles" aria-hidden="true"></canvas>
     <button class="fx-btn" id="fx-toggle" type="button">暫停特效</button>
     <div class="hero-info">
-      <h1>許致中</h1>
-      <div class="role">系統工程師｜電腦網路維護・機電整合・AI 應用</div>
+      <h1 id="hero-name">許致中</h1>
+      <div class="role" id="hero-role">系統工程師｜電腦網路維護・機電整合・AI 應用</div>
     </div>
     <div class="contact">
-      <div>0910-271-185</div>
-      <div><a href="mailto:hsujong5@gmail.com">hsujong5@gmail.com</a></div>
-      <div>台北市信義區</div>
-      <div>希望地點：台北市、新北市</div>
+      <div id="hero-phone">0910-271-185</div>
+      <div><a id="hero-email" href="mailto:hsujong5@gmail.com">hsujong5@gmail.com</a></div>
+      <div id="hero-location">台北市信義區</div>
+      <div id="hero-target">希望地點：台北市、新北市</div>
     </div>
   </header>
 
-  <p class="summary">
+  <p class="summary" id="summary-text">
     擁有 <strong>23 年電腦工程師經驗</strong>，熟悉伺服器、網路與設備維修，並具備 PLC 機電整合與水電維修能力。近期投入 <strong>Python、RAG 問答系統與電腦視覺</strong>的學習與實作，希望將現場實務經驗結合 AI 工具，解決實際的資訊與設備問題。
   </p>
 
   <section>
     <h2>工作經歷</h2>
+    <div id="experience-list">
     <div class="item">
       <div class="item-head">
         <span class="item-title">工程師｜中國廣播股份有限公司（中廣）</span>
@@ -374,11 +382,12 @@
         <li>大型主機操作、盤帶機操作與報表製作。</li>
       </ul>
     </div>
+    </div>
   </section>
 
   <section>
     <h2>作品與專案</h2>
-    <div class="works">
+    <div class="works" id="projects-list">
 
       <!-- 1. RAG 問答 -->
       <article class="card">
@@ -625,6 +634,7 @@
   <div class="two" style="margin-top:22px">
     <section style="margin-top:0">
       <h2>專業技能</h2>
+      <div id="skills-list">
       <div class="skill-group">
         <h3>電腦與網路</h3>
         <div class="tags">
@@ -657,24 +667,32 @@
           <span class="tag">Streamlit</span>
         </div>
       </div>
+      </div>
     </section>
 
     <section style="margin-top:0">
       <h2>學歷與證照</h2>
+      <div id="education-list">
       <div class="edu-line"><span class="date">1994/09 – 1998/06</span><br>淡江大學 資訊工程學系</div>
       <div class="edu-line"><span class="date">1981/09 – 1984/06</span><br>市立南港高工 重機械修護科</div>
       <div class="cert-line" style="margin-top:12px"><strong>丙級技術士</strong>：機械製圖、氣壓、機電整合</div>
       <div class="cert-line"><strong>訓練</strong>：PLC 機電整合自動化控制（五股職訓場）</div>
       <div class="cert-line"><strong>訓練</strong>：一般安全衛生教育訓練（營造作業）</div>
       <div class="cert-line"><strong>駕照</strong>：普通小型車、普通重型機車</div>
+      </div>
 
       <h2 style="margin-top:20px">語言</h2>
+      <div id="languages-list">
       <div class="cert-line"><strong>精通</strong>：中文、台語</div>
       <div class="cert-line"><strong>略懂</strong>：英文</div>
+      </div>
     </section>
   </div>
 
-  <div class="foot">工作態度：遇到問題不逃避，不懂的事願意學，也願意主動協助團隊。</div>
+  <div class="foot">
+    <span id="footer-note">工作態度：遇到問題不逃避，不懂的事願意學，也願意主動協助團隊。</span>
+    <span class="sync-status" id="sync-status">資料來源：內建履歷</span>
+  </div>
 
 </div>
 <script>
@@ -835,6 +853,392 @@
   new ResizeObserver(resize).observe(hero);
   resize();
   apply();
+})();
+</script>
+<script>
+(() => {
+  // ===== Google Sheet 同步設定（方案 A：GViz 公開唯讀讀取）=====
+  // 1. 將 許致中_履歷後端資料.xlsx 上傳至 Google Drive 並用 Google 試算表開啟
+  // 2. 共用 → 一般存取權設為「知道連結的使用者 → 檢視者」
+  // 3. 將試算表網址 /d/ 與 /edit 中間那串 ID 填入下方 SHEET_ID
+  const DEFAULT_SHEET_ID = "1TL60NY7xzbi1D2yEE_KC4FJPsHwedQVhhvQsSLLAyS8";
+
+  const params = new URLSearchParams(location.search);
+  const rawSheetParam = (params.get("sheet") || DEFAULT_SHEET_ID).trim();
+  const extractSheetId = (input) => {
+    const match = input.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    return match ? match[1] : input;
+  };
+  const SHEET_ID = extractSheetId(rawSheetParam);
+  const statusEl = document.getElementById("sync-status");
+
+  if (!SHEET_ID) return;
+
+  const setStatus = (text) => {
+    if (statusEl) statusEl.textContent = text;
+  };
+
+  const PROJECT_ART = {
+    rag: {
+      bg: "linear-gradient(135deg,#1e5a8a,#3fa0c9)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="92" y="18" width="46" height="60" rx="5" fill="#fff" opacity=".95"/><line x1="102" y1="34" x2="128" y2="34" stroke="#1e5a8a" stroke-width="3" stroke-linecap="round"/><line x1="102" y1="44" x2="128" y2="44" stroke="#9ec9e2" stroke-width="3" stroke-linecap="round"/><line x1="102" y1="54" x2="120" y2="54" stroke="#9ec9e2" stroke-width="3" stroke-linecap="round"/><path d="M160 30 h70 a8 8 0 0 1 8 8 v16 a8 8 0 0 1 -8 8 h-40 l-14 12 v-12 h-16 a8 8 0 0 1 -8 -8 v-16 a8 8 0 0 1 8 -8z" fill="#ffffff" opacity=".9"/><circle cx="178" cy="46" r="3" fill="#1e5a8a"/><circle cx="194" cy="46" r="3" fill="#1e5a8a"/><circle cx="210" cy="46" r="3" fill="#1e5a8a"/><circle cx="60" cy="20" r="3" fill="#fff" opacity=".6"/><circle cx="240" cy="78" r="4" fill="#fff" opacity=".5"/></svg>`,
+    },
+    esg: {
+      bg: "linear-gradient(135deg,#2e7d5b,#7cc8a0)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="110" y="48" width="14" height="30" rx="3" fill="#fff" opacity=".7"/><rect x="132" y="34" width="14" height="44" rx="3" fill="#fff" opacity=".85"/><rect x="154" y="22" width="14" height="56" rx="3" fill="#fff"/><rect x="176" y="40" width="14" height="38" rx="3" fill="#fff" opacity=".7"/><path d="M80 70 C 100 40, 120 60, 150 30 S 210 20, 230 26" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 5" opacity=".8"/><path d="M240 58 c-14 -22 -2 -34 18 -34 c0 20 -6 34 -18 34z" fill="#c9f2d9" opacity=".9"/></svg>`,
+    },
+    compare: {
+      bg: "linear-gradient(135deg,#7a4fc2,#c08be8)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="96" y="44" width="26" height="34" rx="4" fill="#fff" opacity=".75"/><rect x="130" y="28" width="26" height="50" rx="4" fill="#fff"/><rect x="164" y="54" width="26" height="24" rx="4" fill="#fff" opacity=".6"/><circle cx="222" cy="36" r="16" fill="none" stroke="#fff" stroke-width="5"/><line x1="234" y1="48" x2="246" y2="60" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M76 66 H 112" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity=".7"/></svg>`,
+    },
+    yolo: {
+      bg: "linear-gradient(135deg,#c2410c,#f59e5b)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="300" height="96" fill="rgba(255,255,255,.08)"/><rect x="96" y="22" width="78" height="56" rx="4" fill="none" stroke="#fff" stroke-width="3"/><rect x="96" y="12" width="46" height="14" rx="3" fill="#fff"/><text x="100" y="23" font-size="10" font-family="sans-serif" fill="#c2410c" font-weight="700">car 0.92</text><rect x="196" y="36" width="44" height="34" rx="4" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="60" cy="30" r="3" fill="#fff" opacity=".7"/><circle cx="250" cy="76" r="4" fill="#fff" opacity=".5"/></svg>`,
+    },
+    workflow: {
+      bg: "linear-gradient(135deg,#0f766e,#4fd1c5)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="110" y="16" width="80" height="66" rx="6" fill="#fff"/><rect x="130" y="10" width="40" height="12" rx="4" fill="#0f766e"/><line x1="122" y1="42" x2="178" y2="42" stroke="#9fd8d2" stroke-width="4" stroke-linecap="round"/><line x1="122" y1="56" x2="170" y2="56" stroke="#9fd8d2" stroke-width="4" stroke-linecap="round"/><path d="M120 68 l6 6 l12 -12" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="146" y1="68" x2="170" y2="68" stroke="#9fd8d2" stroke-width="4" stroke-linecap="round"/></svg>`,
+    },
+    motor: {
+      bg: "linear-gradient(135deg,#475569,#94a3b8)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(150 48)"><circle r="24" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="8 6"/><circle r="18" fill="#fff"/><circle r="7" fill="#475569"/></g><rect x="48" y="36" width="34" height="24" rx="4" fill="#fff" opacity=".7"/><rect x="218" y="36" width="34" height="24" rx="4" fill="#fff" opacity=".7"/><path d="M82 48 H 120 M 180 48 H 218" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity=".8"/></svg>`,
+    },
+    agent: {
+      bg: "linear-gradient(135deg,#5b3fa0,#8e6cd9)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#fff" stroke-width="2" opacity=".75" fill="none"><line x1="150" y1="48" x2="100" y2="26"/><line x1="150" y1="48" x2="100" y2="70"/><line x1="150" y1="48" x2="206" y2="26"/><line x1="150" y1="48" x2="206" y2="70"/><line x1="100" y1="26" x2="206" y2="26" stroke-dasharray="3 4"/></g><circle cx="150" cy="48" r="12" fill="#fff"/><circle cx="100" cy="26" r="7" fill="#fff" opacity=".85"/><circle cx="100" cy="70" r="7" fill="#fff" opacity=".85"/><circle cx="206" cy="26" r="7" fill="#fff" opacity=".85"/><circle cx="206" cy="70" r="7" fill="#fff" opacity=".85"/><circle cx="60" cy="20" r="3" fill="#fff" opacity=".5"/><circle cx="250" cy="80" r="4" fill="#fff" opacity=".5"/></svg>`,
+    },
+    weather: {
+      bg: "linear-gradient(135deg,#0284c7,#38bdf8)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="140" cy="44" r="18" fill="#fde68a"/><path d="M120 66 h70 a14 14 0 0 0 0 -28 a20 20 0 0 0 -38 -4 a14 14 0 0 0 -32 32z" fill="#fff" opacity=".95"/><line x1="112" y1="80" x2="106" y2="90" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="132" y1="80" x2="126" y2="90" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="152" y1="80" x2="146" y2="90" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+    },
+    scraper: {
+      bg: "linear-gradient(135deg,#334155,#64748b)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="100" y="14" width="100" height="68" rx="6" fill="#fff" opacity=".95"/><rect x="100" y="14" width="100" height="12" rx="6" fill="#94a3b8"/><line x1="112" y1="40" x2="188" y2="40" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><line x1="112" y1="52" x2="176" y2="52" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/><path d="M150 58 v18 M142 68 l8 8 l8 -8" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    },
+    process: {
+      bg: "linear-gradient(135deg,#9a3412,#e11d48)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="78" x2="210" y2="78" stroke="#fff" stroke-width="2" opacity=".7"/><line x1="90" y1="78" x2="90" y2="18" stroke="#fff" stroke-width="2" opacity=".7"/><rect x="106" y="54" width="16" height="24" rx="3" fill="#fff" opacity=".7"/><rect x="130" y="40" width="16" height="38" rx="3" fill="#fff" opacity=".8"/><rect x="154" y="30" width="16" height="48" rx="3" fill="#fff"/><rect x="178" y="46" width="16" height="32" rx="3" fill="#fff" opacity=".7"/><path d="M96 60 L 130 46 L 160 50 L 200 26" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    },
+    default: {
+      bg: "linear-gradient(135deg,#1e3a8a,#0ea5e9,#10b981)",
+      svg: `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="48" r="24" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/><circle cx="150" cy="48" r="8" fill="#fff" opacity=".95"/><circle cx="88" cy="28" r="4" fill="#fff" opacity=".55"/><circle cx="218" cy="68" r="5" fill="#fff" opacity=".5"/></svg>`,
+    },
+  };
+
+  const safeUrl = (url) => {
+    const val = String(url || "").trim();
+    return /^(https?:\/\/|mailto:)/i.test(val) ? val : "";
+  };
+
+  const isVisible = (v) => {
+    const s = String(v ?? "TRUE").trim().toUpperCase();
+    return !["FALSE", "0", "NO", "N", "否", "隱藏"].includes(s);
+  };
+
+  const orderNum = (v, fallback) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  };
+
+  const appendRichText = (el, text) => {
+    el.textContent = "";
+    const parts = String(text || "").split(/(\*\*[^*]+\*\*)/g);
+    for (const part of parts) {
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        const strong = document.createElement("strong");
+        strong.textContent = part.slice(2, -2);
+        el.appendChild(strong);
+      } else if (part) {
+        el.appendChild(document.createTextNode(part));
+      }
+    }
+  };
+
+  const splitLines = (text) =>
+    String(text || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+
+  const splitTags = (text) =>
+    String(text || "").split(/[、,，\n]+/).map((s) => s.trim()).filter(Boolean);
+
+  const fetchTab = async (sheetName) => {
+    const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(SHEET_ID)}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&headers=1&_=${Date.now()}`;
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const raw = await res.text();
+    const start = raw.indexOf("{");
+    const end = raw.lastIndexOf("}");
+    if (start === -1 || end === -1) throw new Error("Invalid GViz response");
+    const json = JSON.parse(raw.slice(start, end + 1));
+    if (json.status !== "ok" || !json.table) throw new Error("GViz status error");
+
+    const cols = json.table.cols.map((c) => String(c.label || "").trim());
+    return (json.table.rows || [])
+      .filter((r) => r && r.c && r.c.some((cell) => cell && cell.v != null && String(cell.v).trim() !== ""))
+      .map((r, idx) => {
+        const obj = { _idx: idx };
+        cols.forEach((col, i) => {
+          const cell = r.c[i];
+          const val = cell ? (cell.f != null ? cell.f : cell.v) : "";
+          obj[col] = val == null ? "" : String(val).trim();
+        });
+        return obj;
+      });
+  };
+
+  const renderProfile = (rows) => {
+    const map = {};
+    for (const r of rows) {
+      if (r["欄位"]) map[r["欄位"]] = r["內容"] || "";
+    }
+    if (map["網頁標題"]) document.title = map["網頁標題"];
+    if (map["姓名"]) document.getElementById("hero-name").textContent = map["姓名"];
+    if (map["職稱"]) document.getElementById("hero-role").textContent = map["職稱"];
+    if (map["電話"]) document.getElementById("hero-phone").textContent = map["電話"];
+    if (map["Email"]) {
+      const emailEl = document.getElementById("hero-email");
+      emailEl.textContent = map["Email"];
+      emailEl.href = `mailto:${map["Email"]}`;
+    }
+    if (map["居住地"]) document.getElementById("hero-location").textContent = map["居住地"];
+    if (map["希望地點"]) {
+      const val = map["希望地點"];
+      document.getElementById("hero-target").textContent = val.startsWith("希望地點") ? val : `希望地點：${val}`;
+    }
+    if (map["簡介"]) appendRichText(document.getElementById("summary-text"), map["簡介"]);
+    if (map["頁尾態度"]) document.getElementById("footer-note").textContent = map["頁尾態度"];
+  };
+
+  const renderExperience = (rows) => {
+    const list = rows
+      .filter((r) => isVisible(r["顯示"]) && r["職稱與公司"])
+      .sort((a, b) => orderNum(a["排序"], a._idx) - orderNum(b["排序"], b._idx));
+    if (!list.length) return;
+    const container = document.getElementById("experience-list");
+    container.textContent = "";
+    for (const r of list) {
+      const item = document.createElement("div");
+      item.className = "item";
+
+      const head = document.createElement("div");
+      head.className = "item-head";
+      const title = document.createElement("span");
+      title.className = "item-title";
+      title.textContent = r["職稱與公司"];
+      const date = document.createElement("span");
+      date.className = "date";
+      date.textContent = r["期間"] || "";
+      head.append(title, date);
+      item.appendChild(head);
+
+      const bullets = splitLines(r["工作內容"]);
+      if (bullets.length) {
+        const ul = document.createElement("ul");
+        for (const b of bullets) {
+          const li = document.createElement("li");
+          li.textContent = b;
+          ul.appendChild(li);
+        }
+        item.appendChild(ul);
+      }
+      container.appendChild(item);
+    }
+  };
+
+  const renderProjects = (rows) => {
+    const list = rows
+      .filter((r) => isVisible(r["顯示"]) && r["標題"])
+      .sort((a, b) => orderNum(a["排序"], a._idx) - orderNum(b["排序"], b._idx));
+    if (!list.length) return;
+    const container = document.getElementById("projects-list");
+    container.textContent = "";
+    for (const r of list) {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const styleKey = String(r["圖卡樣式"] || "default").trim().toLowerCase();
+      const artCfg = PROJECT_ART[styleKey] || PROJECT_ART.default;
+      const art = document.createElement("div");
+      art.className = "art";
+      art.style.background = artCfg.bg;
+      art.innerHTML = artCfg.svg;
+      card.appendChild(art);
+
+      const body = document.createElement("div");
+      body.className = "body";
+
+      const ghUrl = safeUrl(r["GitHub網址"]);
+      const demoUrl = safeUrl(r["Demo網址"]);
+      const h3 = document.createElement("h3");
+      if (demoUrl) {
+        const mainLink = document.createElement("a");
+        mainLink.className = "main";
+        mainLink.href = demoUrl;
+        mainLink.target = "_blank";
+        mainLink.rel = "noopener";
+        mainLink.textContent = r["標題"];
+        h3.appendChild(mainLink);
+      } else {
+        h3.textContent = r["標題"];
+      }
+      body.appendChild(h3);
+
+      const kind = document.createElement("div");
+      kind.className = "kind";
+      kind.textContent = r["年份與技術"] || "";
+      body.appendChild(kind);
+
+      const descType = String(r["說明類型"] || "").trim();
+      if (descType === "條列" || descType.toLowerCase() === "list") {
+        const ul = document.createElement("ul");
+        for (const line of splitLines(r["說明"])) {
+          const li = document.createElement("li");
+          li.textContent = line;
+          ul.appendChild(li);
+        }
+        body.appendChild(ul);
+      } else {
+        const p = document.createElement("p");
+        p.textContent = r["說明"] || "";
+        body.appendChild(p);
+      }
+      card.appendChild(body);
+
+      const links = document.createElement("div");
+      links.className = "links";
+      if (ghUrl) {
+        const a = document.createElement("a");
+        a.className = "btn solid";
+        a.href = ghUrl;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "GitHub";
+        links.appendChild(a);
+      }
+      if (demoUrl) {
+        const a = document.createElement("a");
+        a.className = "btn";
+        a.href = demoUrl;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "線上 Demo";
+        links.appendChild(a);
+      }
+      if (!ghUrl && !demoUrl) {
+        const span = document.createElement("span");
+        span.className = "btn off";
+        span.textContent = r["無連結文字"] || "本機執行・無公開連結";
+        links.appendChild(span);
+      }
+      card.appendChild(links);
+      container.appendChild(card);
+    }
+  };
+
+  const renderSkills = (rows) => {
+    const list = rows
+      .filter((r) => isVisible(r["顯示"]) && r["分類"])
+      .sort((a, b) => orderNum(a["排序"], a._idx) - orderNum(b["排序"], b._idx));
+    if (!list.length) return;
+    const container = document.getElementById("skills-list");
+    container.textContent = "";
+    for (const r of list) {
+      const group = document.createElement("div");
+      group.className = "skill-group";
+      const h3 = document.createElement("h3");
+      h3.textContent = r["分類"];
+      const tags = document.createElement("div");
+      tags.className = "tags";
+      for (const t of splitTags(r["技能清單"])) {
+        const span = document.createElement("span");
+        span.className = "tag";
+        span.textContent = t;
+        tags.appendChild(span);
+      }
+      group.append(h3, tags);
+      container.appendChild(group);
+    }
+  };
+
+  const renderEducation = (rows) => {
+    const list = rows
+      .filter((r) => isVisible(r["顯示"]) && (r["標題或期間"] || r["內容"]))
+      .sort((a, b) => orderNum(a["排序"], a._idx) - orderNum(b["排序"], b._idx));
+    if (!list.length) return;
+    const container = document.getElementById("education-list");
+    container.textContent = "";
+    let firstCert = true;
+    for (const r of list) {
+      const kind = String(r["類型"] || "").trim();
+      if (kind === "學歷") {
+        const div = document.createElement("div");
+        div.className = "edu-line";
+        const span = document.createElement("span");
+        span.className = "date";
+        span.textContent = r["標題或期間"] || "";
+        div.append(span, document.createElement("br"), document.createTextNode(r["內容"] || ""));
+        container.appendChild(div);
+      } else {
+        const div = document.createElement("div");
+        div.className = "cert-line";
+        if (firstCert) {
+          div.style.marginTop = "12px";
+          firstCert = false;
+        }
+        const strong = document.createElement("strong");
+        strong.textContent = r["標題或期間"] || "";
+        div.append(strong, document.createTextNode(`：${r["內容"] || ""}`));
+        container.appendChild(div);
+      }
+    }
+  };
+
+  const renderLanguages = (rows) => {
+    const list = rows
+      .filter((r) => isVisible(r["顯示"]) && r["程度"])
+      .sort((a, b) => orderNum(a["排序"], a._idx) - orderNum(b["排序"], b._idx));
+    if (!list.length) return;
+    const container = document.getElementById("languages-list");
+    container.textContent = "";
+    for (const r of list) {
+      const div = document.createElement("div");
+      div.className = "cert-line";
+      const strong = document.createElement("strong");
+      strong.textContent = r["程度"];
+      div.append(strong, document.createTextNode(`：${r["語言清單"] || ""}`));
+      container.appendChild(div);
+    }
+  };
+
+  setStatus("資料來源：同步 Google Sheet 中…");
+  const loaders = [
+    ["profile", renderProfile],
+    ["experience", renderExperience],
+    ["projects", renderProjects],
+    ["skills", renderSkills],
+    ["education", renderEducation],
+    ["languages", renderLanguages],
+  ];
+
+  Promise.allSettled(loaders.map(([name]) => fetchTab(name))).then((results) => {
+    let okCount = 0;
+    results.forEach((res, idx) => {
+      if (res.status === "fulfilled" && res.value.length > 0) {
+        try {
+          loaders[idx][1](res.value);
+          okCount++;
+        } catch (err) {
+          console.warn(`Render failed for tab "${loaders[idx][0]}":`, err);
+        }
+      }
+    });
+    if (okCount > 0) {
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      setStatus(`資料來源：Google Sheet（已同步 ${time}）`);
+    } else {
+      setStatus("資料來源：內建履歷（無法連線至 Google Sheet）");
+    }
+  });
 })();
 </script>
 </body>
