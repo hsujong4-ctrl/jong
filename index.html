@@ -15,7 +15,12 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #e9eef4;
+    background:
+      radial-gradient(60% 55% at 12% 10%, rgba(56, 189, 248, 0.22), transparent 65%),
+      radial-gradient(55% 50% at 88% 12%, rgba(139, 92, 246, 0.18), transparent 65%),
+      radial-gradient(65% 55% at 75% 90%, rgba(16, 185, 129, 0.18), transparent 65%),
+      radial-gradient(55% 45% at 20% 85%, rgba(59, 130, 246, 0.16), transparent 65%),
+      #e6edf5;
     color: var(--ink);
     font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
     font-size: 15px;
@@ -45,42 +50,135 @@
     position: relative;
     overflow: hidden;
     margin: -44px -52px 0;
-    padding: 36px 52px 30px;
+    padding: 40px 52px 34px;
     border-bottom: none;
-    background: linear-gradient(160deg, #163a5c 0%, #1e5a8a 60%, #3f7fae 100%);
-    color: #e9f3fb;
+    background: linear-gradient(155deg, #061326 0%, #0b2038 52%, #0d2b42 100%);
+    color: #f0f8ff;
     border-radius: 14px 14px 0 0;
+    isolation: isolate;
   }
-  .hero h1, .hero .role { color: #fff; }
-  .hero .role { color: #cfe3f2; }
-  .hero .contact { color: #cfe3f2; position: relative; z-index: 1; }
+  .hero h1, .hero .role {
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(4, 12, 26, 0.72);
+  }
+  .hero .role { color: #dceefa; }
+  .hero .contact {
+    color: #e2f1fc;
+    position: relative;
+    z-index: 3;
+    text-shadow: 0 1px 10px rgba(4, 12, 26, 0.75);
+  }
   .hero .contact a { color: #fff; }
-  .hero > div:first-child { position: relative; z-index: 1; }
-  .snow {
+  .hero .hero-info { position: relative; z-index: 3; }
+
+  /* ---------- 極光背景（藍・紫・青・綠） ---------- */
+  .aurora {
+    position: absolute;
+    inset: -28%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    filter: blur(44px) saturate(1.25);
+  }
+  .aurora-band {
+    position: absolute;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    opacity: 0.62;
+    will-change: transform, opacity;
+  }
+  .aurora-band.blue {
+    width: 68%;
+    height: 120%;
+    left: -10%;
+    top: -18%;
+    background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.78) 0%, rgba(37, 99, 235, 0.25) 45%, transparent 72%);
+    animation: auroraDrift1 16s ease-in-out infinite alternate;
+  }
+  .aurora-band.purple {
+    width: 64%;
+    height: 115%;
+    left: 18%;
+    top: -26%;
+    background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.72) 0%, rgba(168, 85, 247, 0.26) 46%, transparent 74%);
+    animation: auroraDrift2 20s ease-in-out infinite alternate;
+  }
+  .aurora-band.cyan {
+    width: 66%;
+    height: 118%;
+    right: -14%;
+    top: -10%;
+    background: radial-gradient(ellipse at center, rgba(6, 182, 212, 0.78) 0%, rgba(56, 189, 248, 0.26) 48%, transparent 74%);
+    animation: auroraDrift3 14s ease-in-out infinite alternate;
+  }
+  .aurora-band.green {
+    width: 72%;
+    height: 105%;
+    left: 14%;
+    bottom: -24%;
+    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.68) 0%, rgba(52, 211, 153, 0.24) 46%, transparent 72%);
+    animation: auroraDrift4 18s ease-in-out infinite alternate;
+  }
+  @keyframes auroraDrift1 {
+    0%   { transform: translate(-6%, 4%) scale(1.0) rotate(-6deg); opacity: 0.56; }
+    50%  { transform: translate(14%, -8%) scale(1.16) rotate(4deg); opacity: 0.74; }
+    100% { transform: translate(24%, 6%) scale(0.98) rotate(10deg); opacity: 0.54; }
+  }
+  @keyframes auroraDrift2 {
+    0%   { transform: translate(8%, -4%) scale(1.08) rotate(8deg); opacity: 0.52; }
+    50%  { transform: translate(-14%, 10%) scale(0.96) rotate(-4deg); opacity: 0.72; }
+    100% { transform: translate(-2%, 14%) scale(1.18) rotate(-10deg); opacity: 0.58; }
+  }
+  @keyframes auroraDrift3 {
+    0%   { transform: translate(4%, 8%) scale(1.05) rotate(-8deg); opacity: 0.58; }
+    50%  { transform: translate(-16%, -6%) scale(1.2) rotate(6deg); opacity: 0.76; }
+    100% { transform: translate(-24%, 8%) scale(1.0) rotate(12deg); opacity: 0.52; }
+  }
+  @keyframes auroraDrift4 {
+    0%   { transform: translate(-10%, -2%) scale(0.96) rotate(5deg); opacity: 0.50; }
+    50%  { transform: translate(12%, -12%) scale(1.15) rotate(-6deg); opacity: 0.68; }
+    100% { transform: translate(-4%, 6%) scale(1.04) rotate(4deg); opacity: 0.54; }
+  }
+  .hero.fx-paused .aurora-band {
+    animation-play-state: paused;
+  }
+  /* 保持前景文字高對比與清晰度 */
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(5, 16, 32, 0.34) 0%, rgba(5, 16, 32, 0.24) 55%, rgba(5, 16, 32, 0.44) 100%);
+  }
+
+  /* ---------- 互動粒子畫布 ---------- */
+  .particles {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 0;
+    z-index: 2;
   }
-  .snow-btn {
+  .fx-btn {
     position: absolute;
     top: 12px;
     right: 14px;
-    z-index: 2;
+    z-index: 4;
     font: inherit;
     font-size: 12px;
     color: #fff;
-    background: rgba(255,255,255,.14);
-    border: 1px solid rgba(255,255,255,.55);
+    background: rgba(6, 19, 38, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.52);
     border-radius: 999px;
     padding: 3px 12px;
     cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background .15s ease;
   }
-  .snow-btn:hover { background: rgba(255,255,255,.26); }
+  .fx-btn:hover { background: rgba(255, 255, 255, 0.22); }
   @media (max-width: 680px) {
-    .hero { margin: -28px -22px 0; padding: 28px 22px 24px; }
+    .hero { margin: -28px -22px 0; padding: 30px 22px 24px; border-radius: 0; }
   }
   .summary { margin: 20px 0 6px; }
   .summary strong { color: var(--accent); }
@@ -198,10 +296,11 @@
     .art { height: 70px; }
     .btn { color: #000; border-color: #000; background: none; }
     .hero { background: none; color: var(--ink); margin: 0; padding: 0 0 18px; border-radius: 0; border-bottom: 3px solid var(--accent); }
+    .hero h1, .hero .role, .hero .contact { text-shadow: none; }
     .hero h1 { color: var(--accent); }
     .hero .role, .hero .contact { color: var(--muted); }
     .hero .contact a { color: inherit; }
-    .snow, .snow-btn { display: none !important; }
+    .aurora, .hero-scrim, .particles, .fx-btn { display: none !important; }
     .btn.solid { background: none; color: #000; }
     @page { size: A4; margin: 10mm; }
   }
@@ -210,10 +309,17 @@
 <body>
 <div class="page">
 
-  <header class="hero">
-    <canvas class="snow" aria-hidden="true"></canvas>
-    <button class="snow-btn" id="snow-toggle" type="button">停雪</button>
-    <div>
+  <header class="hero" id="hero">
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora-band blue"></div>
+      <div class="aurora-band purple"></div>
+      <div class="aurora-band cyan"></div>
+      <div class="aurora-band green"></div>
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <canvas class="particles" aria-hidden="true"></canvas>
+    <button class="fx-btn" id="fx-toggle" type="button">暫停特效</button>
+    <div class="hero-info">
       <h1>許致中</h1>
       <div class="role">系統工程師｜電腦網路維護・機電整合・AI 應用</div>
     </div>
@@ -290,7 +396,7 @@
         <div class="body">
           <h3><a class="main" href="https://app-line-rag-app.streamlit.app/" target="_blank" rel="noopener">地端 RAG 文件問答系統</a></h3>
           <div class="kind">2026 ｜ Python・Groq API・ChromaDB</div>
-          <p>上傳 PDF／DOCX 建立索引，自然語言提問；回答可一鍵投放至 LINE、Telegram 或 Email。</p>
+          <p>上傳 PDF／DOCX 建立索引，自然語言提問；支援 Chroma、Qdrant、Weaviate、Pinecone 多種向量資料庫，回答可一鍵投放至 LINE、Telegram 或 Email。</p>
         </div>
         <div class="links">
           <a class="btn solid" href="https://github.com/hsujong4-ctrl/Streamlit-Line-Rag" target="_blank" rel="noopener">GitHub</a>
@@ -412,6 +518,107 @@
         </div>
       </article>
 
+      <!-- 7. 多代理 AI 管理介面 -->
+      <article class="card">
+        <div class="art" style="background: linear-gradient(135deg,#5b3fa0,#8e6cd9);">
+          <svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="#fff" stroke-width="2" opacity=".75" fill="none">
+              <line x1="150" y1="48" x2="100" y2="26"/>
+              <line x1="150" y1="48" x2="100" y2="70"/>
+              <line x1="150" y1="48" x2="206" y2="26"/>
+              <line x1="150" y1="48" x2="206" y2="70"/>
+              <line x1="100" y1="26" x2="206" y2="26" stroke-dasharray="3 4"/>
+            </g>
+            <circle cx="150" cy="48" r="12" fill="#fff"/>
+            <circle cx="100" cy="26" r="7" fill="#fff" opacity=".85"/>
+            <circle cx="100" cy="70" r="7" fill="#fff" opacity=".85"/>
+            <circle cx="206" cy="26" r="7" fill="#fff" opacity=".85"/>
+            <circle cx="206" cy="70" r="7" fill="#fff" opacity=".85"/>
+            <circle cx="60" cy="20" r="3" fill="#fff" opacity=".5"/><circle cx="250" cy="80" r="4" fill="#fff" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>多代理 AI 行程規劃系統</h3>
+          <div class="kind">2026 ｜ Python・Tkinter・GitHub Actions</div>
+          <ul>
+            <li>多代理協作：「管家」與「記者團隊」兩組 AI 代理分工，自動收集資料並整理結果。</li>
+            <li>雲端定時收集：以 GitHub Actions 排程，依行程逐一蒐集天氣、優惠與周邊資訊。</li>
+            <li>資料過濾：依出發地與目的地比對內容，排除無關新聞，並標示來源與更新時間。</li>
+            <li>自動輸出：產生行程頁與 PDF／HTML 美編版，含季節提醒與重要警示區塊。</li>
+            <li>穩定性設計：原子化存檔、失敗冷卻與排程防重入，確保狀態資料不遺失。</li>
+          </ul>
+        </div>
+        <div class="links">
+          <span class="btn off">本機執行・無公開連結</span>
+        </div>
+      </article>
+
+      <!-- 8. 天氣 App -->
+      <article class="card">
+        <div class="art" style="background: linear-gradient(135deg,#0284c7,#38bdf8);">
+          <svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="140" cy="44" r="18" fill="#fde68a"/>
+            <path d="M120 66 h70 a14 14 0 0 0 0 -28 a20 20 0 0 0 -38 -4 a14 14 0 0 0 -32 32z" fill="#fff" opacity=".95"/>
+            <line x1="112" y1="80" x2="106" y2="90" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="132" y1="80" x2="126" y2="90" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="152" y1="80" x2="146" y2="90" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>天氣查詢 Streamlit App</h3>
+          <div class="kind">2026 ｜ Python・Streamlit・API</div>
+          <p>輸入地點即時查詢天氣資訊，以互動介面呈現，並部署為線上應用。</p>
+        </div>
+        <div class="links">
+          <a class="btn solid" href="https://github.com/hsujong4-ctrl/Weather" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://weather-jong1.streamlit.app/" target="_blank" rel="noopener">線上 Demo</a>
+        </div>
+      </article>
+
+      <!-- 9. 網頁抓取工具 -->
+      <article class="card">
+        <div class="art" style="background: linear-gradient(135deg,#334155,#64748b);">
+          <svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect x="100" y="14" width="100" height="68" rx="6" fill="#fff" opacity=".95"/>
+            <rect x="100" y="14" width="100" height="12" rx="6" fill="#94a3b8"/>
+            <line x1="112" y1="40" x2="188" y2="40" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <line x1="112" y1="52" x2="176" y2="52" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+            <path d="M150 58 v18 M142 68 l8 8 l8 -8" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>網頁與附件抓取工具</h3>
+          <div class="kind">2026 ｜ Python・Requests・Playwright・Google OAuth</div>
+          <p>地端 GUI 工具，依網址自動抓取網頁與附件（PDF、Office、壓縮檔等），並支援 Google Classroom 登入後抓取。</p>
+        </div>
+        <div class="links">
+          <span class="btn off">本機執行・無公開連結</span>
+        </div>
+      </article>
+
+      <!-- 10. 製程數據分析 -->
+      <article class="card">
+        <div class="art" style="background: linear-gradient(135deg,#9a3412,#e11d48);">
+          <svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <line x1="90" y1="78" x2="210" y2="78" stroke="#fff" stroke-width="2" opacity=".7"/>
+            <line x1="90" y1="78" x2="90" y2="18" stroke="#fff" stroke-width="2" opacity=".7"/>
+            <rect x="106" y="54" width="16" height="24" rx="3" fill="#fff" opacity=".7"/>
+            <rect x="130" y="40" width="16" height="38" rx="3" fill="#fff" opacity=".8"/>
+            <rect x="154" y="30" width="16" height="48" rx="3" fill="#fff"/>
+            <rect x="178" y="46" width="16" height="32" rx="3" fill="#fff" opacity=".7"/>
+            <path d="M96 60 L 130 46 L 160 50 L 200 26" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>製程數據特徵分析與預測</h3>
+          <div class="kind">2026 ｜ Pandas・scikit-learn・特徵工程</div>
+          <p>清洗製程數據，以相依矩陣、特徵重要性與 VIF 篩選特徵，並以 MSE、RMSE、R² 評估迴歸模型表現。</p>
+        </div>
+        <div class="links">
+          <span class="btn off">課程專題・無公開連結</span>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -472,71 +679,160 @@
 </div>
 <script>
 (() => {
-  const canvas = document.querySelector(".hero .snow");
-  const btn = document.getElementById("snow-toggle");
+  const hero = document.getElementById("hero");
+  const canvas = hero.querySelector(".particles");
+  const btn = document.getElementById("fx-toggle");
   const ctx = canvas.getContext("2d");
-  let w = 0, h = 0, flakes = [], raf = 0, last = 0;
-  let running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const spawn = (anywhere) => {
-    const near = Math.random() ** 3;
+  const COLORS = [
+    "186, 230, 253", // sky blue
+    "103, 232, 249", // cyan
+    "110, 231, 183", // emerald
+    "196, 181, 253", // lavender
+    "240, 249, 255", // soft white
+  ];
+
+  const LINK_DIST = 112;
+  const REPEL_RADIUS = 115;
+  const REPEL_FORCE = 0.95;
+  const SPRING_BACK = 0.018;
+  const DAMPING = 0.88;
+
+  let w = 0, h = 0, particles = [], raf = 0;
+  let running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pointer = { x: -9999, y: -9999, active: false };
+
+  const makeParticle = () => {
+    const baseX = Math.random() * w;
+    const baseY = Math.random() * h;
     return {
-      x: Math.random() * w,
-      y: anywhere ? Math.random() * h : -4,
-      r: 0.8 + near * 2.6,
-      speed: 18 + near * 40,
-      sway: 6 + near * 12,
-      phase: Math.random() * Math.PI * 2,
+      x: baseX,
+      y: baseY,
+      baseX,
+      baseY,
+      vx: 0,
+      vy: 0,
+      driftX: (Math.random() - 0.5) * 0.28,
+      driftY: (Math.random() - 0.5) * 0.22,
+      r: 1.4 + Math.random() * 1.9,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      alpha: 0.55 + Math.random() * 0.35,
     };
   };
 
   const resize = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
+    w = hero.clientWidth;
+    h = hero.clientHeight;
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(160, Math.round((w * h) / 5000));
-    flakes = Array.from({ length: count }, () => spawn(true));
-    if (!running) draw(0);
+    const count = Math.max(36, Math.min(82, Math.round((w * h) / 2900)));
+    particles = Array.from({ length: count }, makeParticle);
+    render(false);
   };
 
-  const draw = (dt) => {
+  const updatePointer = (clientX, clientY) => {
+    const rect = hero.getBoundingClientRect();
+    pointer.x = clientX - rect.left;
+    pointer.y = clientY - rect.top;
+    pointer.active = true;
+  };
+
+  hero.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY));
+  hero.addEventListener("mouseleave", () => { pointer.active = false; });
+  hero.addEventListener("touchmove", (e) => {
+    if (e.touches.length > 0) {
+      updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
+  hero.addEventListener("touchend", () => { pointer.active = false; });
+
+  const render = (stepPhysics) => {
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#ffffff";
-    for (const f of flakes) {
-      f.y += f.speed * dt;
-      f.phase += dt * 0.8;
-      f.x += Math.sin(f.phase) * f.sway * dt;
-      if (f.y > h + f.r) Object.assign(f, spawn(false));
-      ctx.globalAlpha = Math.min(0.95, 0.4 + f.r / 4);
+
+    if (stepPhysics) {
+      for (const p of particles) {
+        // 緩慢漂移的基準點，滑鼠離開後自然聚合
+        p.baseX += p.driftX;
+        p.baseY += p.driftY;
+        if (p.baseX < 0 || p.baseX > w) p.driftX *= -1;
+        if (p.baseY < 0 || p.baseY > h) p.driftY *= -1;
+
+        // 滑鼠靠近時散開
+        if (pointer.active) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < REPEL_RADIUS * REPEL_RADIUS && distSq > 0.01) {
+            const dist = Math.sqrt(distSq);
+            const force = ((REPEL_RADIUS - dist) / REPEL_RADIUS) * REPEL_FORCE;
+            p.vx += (dx / dist) * force * 3.2;
+            p.vy += (dy / dist) * force * 3.2;
+          }
+        }
+
+        // 彈性回拉至基準位置，產生散開後聚合效果
+        p.vx += (p.baseX - p.x) * SPRING_BACK;
+        p.vy += (p.baseY - p.y) * SPRING_BACK;
+        p.vx *= DAMPING;
+        p.vy *= DAMPING;
+        p.x += p.vx;
+        p.y += p.vy;
+      }
+    }
+
+    // 依距離繪製粒子連線
+    ctx.lineWidth = 0.85;
+    for (let i = 0; i < particles.length; i++) {
+      const a = particles[i];
+      for (let j = i + 1; j < particles.length; j++) {
+        const b = particles[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < LINK_DIST * LINK_DIST) {
+          const ratio = 1 - Math.sqrt(distSq) / LINK_DIST;
+          ctx.strokeStyle = `rgba(186, 238, 255, ${(ratio * 0.42).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 繪製粒子節點
+    for (const p of particles) {
+      ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.globalAlpha = 1;
   };
 
-  const tick = (now) => {
-    draw(Math.min(Math.max(now - last, 0) / 1000, 0.05));
-    last = now;
-    raf = requestAnimationFrame(tick);
+  const loop = () => {
+    render(true);
+    raf = requestAnimationFrame(loop);
   };
 
   const apply = () => {
-    btn.textContent = running ? "停雪" : "下雪";
+    btn.textContent = running ? "暫停特效" : "開啟特效";
+    hero.classList.toggle("fx-paused", !running);
     cancelAnimationFrame(raf);
     if (running) {
-      last = performance.now();
-      raf = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(loop);
     } else {
-      draw(0);
+      render(false);
     }
   };
 
-  btn.addEventListener("click", () => { running = !running; apply(); });
-  new ResizeObserver(resize).observe(canvas);
+  btn.addEventListener("click", () => {
+    running = !running;
+    apply();
+  });
+
+  new ResizeObserver(resize).observe(hero);
   resize();
   apply();
 })();
